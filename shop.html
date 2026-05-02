@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shop Collection | Rooh Essence</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <nav>
+                <a href="index.html" class="logo">Rooh <span>Essence</span></a>
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="shop.html">Shop</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+                <div class="nav-icons">
+                    <div class="search-container" style="position: relative;">
+                        <input type="text" id="search-input" placeholder="Search fragrances..." style="padding: 8px 15px; border-radius: 20px; border: 1px solid #ddd; outline: none;">
+                    </div>
+                    <a href="cart.html" class="cart-icon">
+                        <i class="fas fa-shopping-bag"></i>
+                        <span class="badge cart-count">0</span>
+                    </a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main style="padding-top: 120px;">
+        <div class="container">
+            <div class="section-title">
+                <h2>Our Fragrances</h2>
+                <p>Find the perfect scent that resonates with your spirit</p>
+            </div>
+
+            <div class="shop-controls" style="margin-bottom: 40px; display: flex; justify-content: center;">
+                <div class="category-row">
+                    <div class="category-chip active" data-category="All">All</div>
+                    <div class="category-chip" data-category="Floral Perfumes">Floral</div>
+                    <div class="category-chip" data-category="Fruity Fragrances">Fruity</div>
+                    <div class="category-chip" data-category="Woody & Musky Scents">Woody</div>
+                    <div class="category-chip" data-category="Fresh & Citrus">Fresh</div>
+                    <div class="category-chip" data-category="Luxury Signature Collection">Luxury</div>
+                </div>
+            </div>
+
+            <div class="product-grid" id="product-grid">
+                <!-- Dynamically filled by main.js -->
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-about">
+                    <div class="footer-logo">Rooh Essence</div>
+                    <p>Feminine fragrances that reflect luxury, softness, and emotional depth.</p>
+                </div>
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="shop.html">Shop All</a></li>
+                        <li><a href="about.html">Our Story</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Follow Us</h4>
+                    <div style="display: flex; gap: 15px; font-size: 20px; margin-top: 20px;">
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-pinterest"></i></a>
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Rooh Essence. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="assets/js/main.js"></script>
+</body>
+</html>

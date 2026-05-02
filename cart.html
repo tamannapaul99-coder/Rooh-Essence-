@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Cart | Rooh Essence</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .cart-container {
+            display: flex;
+            gap: 40px;
+            padding: 60px 0;
+        }
+        .cart-items-section {
+            flex: 2;
+        }
+        .cart-summary-section {
+            flex: 1;
+            background-color: var(--white);
+            padding: 30px;
+            border-radius: 20px;
+            height: fit-content;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+        .cart-item {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            padding: 20px 0;
+            border-bottom: 1px solid #eee;
+            position: relative;
+        }
+        .cart-item img {
+            width: 100px;
+            height: 120px;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+        .item-info {
+            flex: 1;
+        }
+        .item-info h4 {
+            font-size: 18px;
+            margin-bottom: 5px;
+        }
+        .item-qty {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            background-color: #f9f9f9;
+            padding: 5px 15px;
+            border-radius: 20px;
+        }
+        .item-qty button {
+            background: none;
+            border: none;
+            font-size: 18px;
+            cursor: pointer;
+            color: var(--deep-rose);
+        }
+        .remove-item {
+            position: absolute;
+            top: 20px;
+            right: 0;
+            background: none;
+            border: none;
+            font-size: 20px;
+            cursor: pointer;
+            color: #ccc;
+        }
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+        }
+        .summary-total {
+            border-top: 1px solid #eee;
+            padding-top: 20px;
+            margin-top: 20px;
+            font-weight: 700;
+            font-size: 20px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <nav>
+                <a href="index.html" class="logo">Rooh <span>Essence</span></a>
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="shop.html">Shop</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main style="padding-top: 100px;">
+        <div class="container">
+            <div class="section-title" style="text-align: left; margin-bottom: 30px;">
+                <h1>Shopping Cart</h1>
+            </div>
+
+            <div class="cart-container">
+                <div class="cart-items-section" id="cart-items">
+                    <!-- Dynamically filled -->
+                </div>
+                
+                <div class="cart-summary-section">
+                    <h3>Order Summary</h3>
+                    <div style="margin-top: 30px;">
+                        <div class="summary-row">
+                            <span>Subtotal</span>
+                            <span id="cart-total">$0.00</span>
+                        </div>
+                        <div class="summary-row">
+                            <span>Shipping</span>
+                            <span>Calculated at checkout</span>
+                        </div>
+                        <div class="summary-row summary-total">
+                            <span>Total</span>
+                            <span id="total-final">$0.00</span>
+                        </div>
+                        <button class="btn btn-primary" style="width: 100%; margin-top: 30px;" onclick="window.location.href='checkout.html'">Proceed to Checkout</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="assets/js/main.js"></script>
+    <script>
+        // Override renderCart to update both total displays
+        const originalRenderCart = renderCart;
+        renderCart = function() {
+            originalRenderCart();
+            const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            const totalFinal = document.getElementById('total-final');
+            if (totalFinal) totalFinal.textContent = `$${total.toFixed(2)}`;
+        };
+        // Initial render
+        document.addEventListener('DOMContentLoaded', renderCart);
+    </script>
+</body>
+</html>

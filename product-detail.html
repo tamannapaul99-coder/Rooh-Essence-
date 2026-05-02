@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Details | Rooh Essence</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .product-detail-container {
+            display: flex;
+            gap: 60px;
+            padding: 60px 0;
+            align-items: flex-start;
+        }
+        .detail-img {
+            flex: 1;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        .detail-info {
+            flex: 1;
+        }
+        .detail-category {
+            color: var(--accent-gold);
+            text-transform: uppercase;
+            font-size: 14px;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+        }
+        .detail-name {
+            font-size: 48px;
+            margin-bottom: 15px;
+            color: var(--deep-rose);
+        }
+        .detail-price {
+            font-size: 28px;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 25px;
+        }
+        .detail-description {
+            margin-bottom: 30px;
+            color: var(--text-muted);
+            font-size: 16px;
+        }
+        .scent-notes {
+            background-color: var(--primary-ivory);
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+        }
+        .note-item {
+            margin-bottom: 10px;
+        }
+        .note-item strong {
+            color: var(--deep-rose);
+            font-family: 'Playfair Display', serif;
+        }
+        .size-selector {
+            margin-bottom: 30px;
+        }
+        .size-options {
+            display: flex;
+            gap: 15px;
+            margin-top: 10px;
+        }
+        .size-btn {
+            padding: 10px 20px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        .size-btn.active {
+            border-color: var(--deep-rose);
+            background-color: var(--primary-pink);
+            color: var(--deep-rose);
+        }
+        @media (max-width: 992px) {
+            .product-detail-container { flex-direction: column; }
+            .detail-img { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <nav>
+                <a href="index.html" class="logo">Rooh <span>Essence</span></a>
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="shop.html">Shop</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+                <div class="nav-icons">
+                    <a href="cart.html" class="cart-icon">
+                        <i class="fas fa-shopping-bag"></i>
+                        <span class="badge cart-count">0</span>
+                    </a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main style="padding-top: 100px;">
+        <div class="container">
+            <div id="product-detail-content" class="product-detail-container">
+                <!-- Dynamically filled -->
+            </div>
+            
+            <div class="related-products" style="margin-top: 100px;">
+                <div class="section-title">
+                    <h2>You May Also Like</h2>
+                </div>
+                <div class="product-grid" id="related-grid">
+                    <!-- Dynamically filled -->
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <!-- Reuse footer from index -->
+        <div class="container">
+            <div class="footer-bottom">
+                <p>&copy; 2026 Rooh Essence. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="assets/js/main.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const productId = parseInt(localStorage.getItem('selected_product_id'));
+            const product = products.find(p => p.id === productId) || products[0];
+            
+            const detailContent = document.getElementById('product-detail-content');
+            detailContent.innerHTML = `
+                <div class="detail-img">
+                    <img src="${product.image}" alt="${product.name}">
+                </div>
+                <div class="detail-info">
+                    <p class="detail-category">${product.category}</p>
+                    <h1 class="detail-name">${product.name}</h1>
+                    <p class="detail-price">$${product.price.toFixed(2)}</p>
+                    <p class="detail-description">${product.description}</p>
+                    
+                    <div class="scent-notes">
+                        <h3>Scent Notes</h3>
+                        <div class="note-item"><strong>Top Notes:</strong> ${product.notes.top}</div>
+                        <div class="note-item"><strong>Middle Notes:</strong> ${product.notes.middle}</div>
+                        <div class="note-item"><strong>Base Notes:</strong> ${product.notes.base}</div>
+                    </div>
+
+                    <div class="size-selector">
+                        <p>Select Size:</p>
+                        <div class="size-options">
+                            ${product.sizes.map(size => `<button class="size-btn ${size === '50ml' ? 'active' : ''}">${size}</button>`).join('')}
+                        </div>
+                    </div>
+
+                    <div style="display: flex; gap: 20px;">
+                        <button class="btn btn-primary" onclick="addToCart(${product.id})" style="flex: 1;">Add to Cart</button>
+                        <button class="btn btn-outline" onclick="toggleWishlist(${product.id})" style="flex: 1;">Add to Wishlist</button>
+                    </div>
+                </div>
+            `;
+
+            // Size selection logic
+            const sizeBtns = document.querySelectorAll('.size-btn');
+            sizeBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    sizeBtns.forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                });
+            });
+
+            // Related products
+            const relatedGrid = document.getElementById('related-grid');
+            const related = products.filter(p => p.category === product.category && p.id !== product.id).slice(0, 4);
+            relatedGrid.innerHTML = related.map(p => `
+                <div class="product-card">
+                    <div class="product-img" onclick="goToProductDetail(${p.id})">
+                        <img src="${p.image}" alt="${p.name}">
+                    </div>
+                    <div class="product-info">
+                        <h3>${p.name}</h3>
+                        <p class="product-price">$${p.price.toFixed(2)}</p>
+                        <button class="btn btn-outline" onclick="addToCart(${p.id})">Add to Cart</button>
+                    </div>
+                </div>
+            `).join('');
+        });
+    </script>
+</body>
+</html>

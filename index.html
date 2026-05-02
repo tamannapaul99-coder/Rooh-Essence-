@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rooh Essence | Elegance & Soul Fragrances</title>
+    <meta name="description" content="Discover Rooh Essence - premium fragrances that reflect luxury, softness, and emotional depth. Experience the soul of scent.">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <nav>
+                <a href="index.html" class="logo">Rooh <span>Essence</span></a>
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="shop.html">Shop</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+                <div class="nav-icons">
+                    <a href="shop.html"><i class="fas fa-search"></i></a>
+                    <a href="cart.html" class="cart-icon">
+                        <i class="fas fa-shopping-bag"></i>
+                        <span class="badge cart-count">0</span>
+                    </a>
+                    <a href="shop.html" class="wishlist-icon">
+                        <i class="far fa-heart"></i>
+                        <span class="badge wishlist-count">0</span>
+                    </a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="container">
+                <div class="hero-content">
+                    <h1>Elegance for the <br>Modern Soul</h1>
+                    <p>Discover a collection of fragrances that transcend time, capturing the essence of your inner beauty and emotional depth.</p>
+                    <div class="hero-btns">
+                        <a href="shop.html" class="btn btn-primary">Shop Collection</a>
+                        <a href="about.html" class="btn btn-outline" style="margin-left: 15px;">Our Story</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="categories container" style="padding: 100px 0;">
+            <div class="section-title">
+                <h2>Our Collections</h2>
+                <p>Curated scents for every mood and occasion</p>
+            </div>
+            <div class="product-grid" id="featured-products">
+                <!-- Dynamically filled or manually for Home -->
+            </div>
+            <div style="text-align: center; margin-top: 60px;">
+                <a href="shop.html" class="btn btn-outline">View All Products</a>
+            </div>
+        </section>
+
+        <section class="about-brief" style="background-color: var(--primary-ivory); padding: 100px 0;">
+            <div class="container" style="display: flex; align-items: center; gap: 60px;">
+                <div style="flex: 1;">
+                    <img src="assets/images/luxury-rose.jpg" alt="Luxury Rose" style="border-radius: 20px; box-shadow: 0 20px 40px rgba(0,0,0,0.1);">
+                </div>
+                <div style="flex: 1;">
+                    <h2 class="brand-font" style="font-size: 36px; color: var(--deep-rose); margin-bottom: 20px;">The Soul of Scent</h2>
+                    <p style="margin-bottom: 25px;">At Rooh Essence, we believe that fragrance is more than just a scent—it is an expression of the soul ("Rooh"). Each bottle is crafted with emotional depth, using the finest natural ingredients to create a sensory experience that resonates with your identity.</p>
+                    <a href="about.html" class="btn btn-primary">Learn More</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="newsletter container" style="padding: 100px 0; text-align: center;">
+            <div class="section-title">
+                <h2>Join the Essence</h2>
+                <p>Subscribe to receive updates, access to exclusive deals, and more.</p>
+            </div>
+            <form style="max-width: 500px; margin: 0 auto; display: flex; gap: 10px;">
+                <input type="email" placeholder="Your Email Address" style="flex: 1; padding: 15px 25px; border-radius: 30px; border: 1px solid var(--primary-pink); outline: none;">
+                <button type="submit" class="btn btn-primary">Subscribe</button>
+            </form>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-about">
+                    <div class="footer-logo">Rooh Essence</div>
+                    <p>Feminine fragrances that reflect luxury, softness, and emotional depth. Crafting memories through the art of scent.</p>
+                </div>
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="shop.html">Shop All</a></li>
+                        <li><a href="about.html">Our Story</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Categories</h4>
+                    <ul>
+                        <li><a href="shop.html">Floral</a></li>
+                        <li><a href="shop.html">Fruity</a></li>
+                        <li><a href="shop.html">Woody</a></li>
+                        <li><a href="shop.html">Fresh</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Contact</h4>
+                    <ul>
+                        <li>Email: hello@roohessence.com</li>
+                        <li>Phone: +1 (555) 123-4567</li>
+                        <li>Location: New York, NY</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Rooh Essence. All Rights Reserved. Designed with Soul.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="assets/js/main.js"></script>
+    <script>
+        // Specific logic for home page to show only 4 featured products
+        document.addEventListener('DOMContentLoaded', () => {
+            const featuredGrid = document.getElementById('featured-products');
+            if (featuredGrid) {
+                const featured = products.slice(0, 4);
+                featuredGrid.innerHTML = featured.map(product => `
+                    <div class="product-card">
+                        <div class="product-img" onclick="goToProductDetail(${product.id})">
+                            <img src="${product.image}" alt="${product.name}">
+                        </div>
+                        <div class="product-info">
+                            <h3>${product.name}</h3>
+                            <p class="product-price">$${product.price.toFixed(2)}</p>
+                            <div class="product-actions">
+                                <button class="btn btn-outline" onclick="addToCart(${product.id})">Add to Cart</button>
+                                <button class="wishlist-btn ${wishlist.includes(product.id) ? 'active' : ''}" onclick="toggleWishlist(${product.id})">
+                                    <i class="fa${wishlist.includes(product.id) ? 's' : 'r'} fa-heart"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+            }
+        });
+    </script>
+</body>
+</html>
